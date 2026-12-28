@@ -10,25 +10,13 @@ dotenv.config({
     path: "./.env" 
 });
 
-connectDB();
-
-/*import express from "express";
-
-const app = express();
-
-( async() => {
-    try {
-        awaitmongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
-        app.on("error", (error) => {
-            console.error("ERROR: ", error)
-        })
-
-        app.listen(process.env.PORT, () => {
-            console.log(`App is listening on port ${process.env.PORT}`)
-        })
-    } catch (error) {
-        console.error("ERROR: ", error)
-        throw error
-    }
+connectDB()
+.then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+        console.log(`\nServer is running on PORT: ${process.env.PORT}`);
+    })
 })
-    */
+.catch((err) => {
+    console.log("MONGO db connection failed !!! ", err);
+})
+
